@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "params": {
+    "particles": 3000,
+    "dustLight": 2.32,
+    "dustDark": 0.001,
+    "dustSize": 0.52,
+    "dustSpeed": 0.76,
+    "dustWind": 1,
+    "dustFocus": 0.52,
+    "dustFar": 14,
+    "dustTint": 0.74,
+    "dustColor": "#fff4dd",
+    "glint": 0.34
+  }
+}

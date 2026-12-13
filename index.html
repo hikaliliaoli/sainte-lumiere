@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>圣辉大教堂 · Sainte Lumière</title>
+<meta name="description" content="走进白石拱顶下的哥特式大教堂，穿过彩窗投下的光束，沿中殿走向管风琴。支持第一人称漫游、实时光影调校和手机触控。">
+<meta name="theme-color" content="#0e1017">
+<link rel="canonical" href="https://hikaliliaoli.github.io/sainte-lumiere/">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/cover.webp" as="image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sainte Lumière">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="圣辉大教堂 · Sainte Lumière">
+<meta property="og:description" content="走进白石拱顶下的哥特式大教堂，穿过彩窗投下的光束，沿中殿走向管风琴。支持第一人称漫游、实时光影调校和手机触控。">
+<meta property="og:url" content="https://hikaliliaoli.github.io/sainte-lumiere/">
+<meta property="og:image" content="https://hikaliliaoli.github.io/sainte-lumiere/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="圣辉大教堂内景，彩色天光照亮管风琴与白石立柱">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="圣辉大教堂 · Sainte Lumière">
+<meta name="twitter:description" content="走进白石拱顶下的哥特式大教堂，穿过彩窗投下的光束，沿中殿走向管风琴。支持第一人称漫游、实时光影调校和手机触控。">
+<meta name="twitter:image" content="https://hikaliliaoli.github.io/sainte-lumiere/preview.jpg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e8ca94;--ink:#12141bee;--rule:#dfbd814f}
+body{margin:0;overflow:hidden;touch-action:none;background:#090a0e;color:#fff3db;font-family:Georgia,'Songti SC',SimSun,serif;user-select:none}
+#scene,.fill{position:fixed;inset:0;width:100%;height:100%}
+#scene{display:block;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+[hidden]{display:none!important}button,input,select{font:inherit;color:inherit}
+button{background:none;cursor:pointer;border:0;letter-spacing:.16em;padding:11px 16px}
+button:hover,button:focus-visible{color:white;text-shadow:0 0 15px #ffda96}
+button:focus-visible{outline:1px solid var(--gold)}
+#load{display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#191c26 0,#090b10 70%);z-index:6}
+svg{display:block;margin:auto;color:var(--gold)}
+#load svg{width:min(16vh,100px);margin-bottom:23px;animation:turn 80s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+h1{font-weight:400;letter-spacing:.27em;font-size:clamp(22px,3.4vw,42px);margin:0 -.27em 11px 0}
+small{font:11px Georgia;color:var(--gold);letter-spacing:.44em}
+#track{height:1px;background:#b9a47735;margin:42px auto 20px;width:250px}
+#bar{width:2%;height:1px;background:var(--gold);transition:width .4s}
+#status{font:13px/1.6 system-ui;color:#e6dac2;max-width:80vw;white-space:pre-wrap;max-height:32vh;overflow:auto}
+#intro{display:flex;align-items:flex-end;justify-content:center;padding-bottom:max(5vh,22px);background:linear-gradient(transparent 65%,#07080d19 76%,#050609c9);text-align:center;pointer-events:none}
+#caption{display:grid;gap:12px;justify-items:center;pointer-events:auto}
+#play{position:relative;font-size:17px;min-width:204px;background:linear-gradient(90deg,#09080920,#110e0dd9,#09080920);border-block:1px solid var(--rule);letter-spacing:.32em;transition:.25s}
+#play:before,#play:after{content:'✧';font:19px Georgia;color:var(--gold);position:absolute;top:11px}
+#play:before{left:0}#play:after{right:0}
+#play:hover{border-color:var(--gold);background:#181511b0}
+.tip{font:13px/1.9 system-ui;letter-spacing:.07em;color:#ebe5d8;text-shadow:0 1px 6px #000}
+#tools{position:fixed;top:20px;right:22px;display:flex;gap:10px;align-items:center}
+#tools button,#touchMenu{background:#0a0a10aa;border:1px solid var(--rule);font:13px system-ui}
+#pause{display:flex;align-items:center;justify-content:center;z-index:3;background:#02040877;backdrop-filter:blur(4px)}
+#box{width:min(460px,94vw);padding:32px 36px;max-height:94vh;overflow:auto;background:linear-gradient(145deg,#171921f7,#0d0d12f7);border:1px solid var(--rule);outline:1px solid #d1ae6a21;outline-offset:-6px;box-shadow:0 20px 70px #0009}
+#box h1{font-size:28px;margin:9px auto 20px}
+label{font:14px system-ui;display:flex;align-items:center;justify-content:space-between;min-height:42px;color:#ebdfc9}
+select{font:14px system-ui;background:#17171a;border:1px solid var(--rule);padding:7px 12px;width:56%;border-radius:0}
+input{accent-color:#dabb83;width:56%;cursor:pointer}
+.links{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--rule);margin:16px 0;padding:6px 0}
+.links button{font:14px system-ui;letter-spacing:.04em;padding:8px 2px}
+.links button:hover{background:#e8ca9417}
+.tfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:16px;margin-top:16px}
+.tfoot button{color:var(--gold);padding-inline:9px}
+#resume{border:1px solid var(--rule);padding:10px 26px}
+#notice,#door{position:fixed;left:50%;transform:translateX(-50%);text-align:center;padding:10px 24px;background:linear-gradient(90deg,transparent,#08070dcc 16%,#08070dcc 84%,transparent);color:#fff3d5;text-shadow:0 1px 6px #000;letter-spacing:.12em;font-size:15px;white-space:nowrap;bottom:8vh}
+#notice{pointer-events:none;top:8vh;bottom:auto;transition:opacity .4s;opacity:0}
+#fade{z-index:5;pointer-events:none;background:black;opacity:0;transition:opacity .19s ease-in}
+#touchMenu{position:fixed;right:14px;top:14px;padding:10px 13px}
+#stick{pointer-events:none;position:fixed;width:96px;height:96px;border-radius:50%;border:1px solid #ffdfab88;background:#14141a45}
+#knob{width:38px;height:38px;border-radius:50%;margin:28px;background:#ffdfa987}
+#fps{position:fixed;left:14px;top:15px;font:12px monospace;background:#08080aaa;padding:5px;color:var(--gold);pointer-events:none}
+@media(max-width:600px){.tip{font-size:12px;letter-spacing:0}#box{padding:24px}#tools{right:12px;top:12px}#caption small{letter-spacing:.24em}}
+
+#inspector{--dim:#aaa69e;--line:#f9e0b51f;position:fixed;right:16px;top:16px;bottom:16px;z-index:4;width:min(376px,calc(100% - 32px));display:flex;flex-direction:column;border:1px solid #e2ba7d61;background:linear-gradient(145deg,#191c22f7,#0b0c11f9);box-shadow:0 14px 55px #0008;border-radius:7px;font:13px/1.55 system-ui;color:#ece9de;font-variant-numeric:tabular-nums;touch-action:pan-y;overflow:hidden}
+#inspector.left{right:auto;left:16px}
+#inspector button,#inspector select,#inspector input{font:inherit;letter-spacing:0;min-width:0;accent-color:var(--gold);margin:0}
+#inspector button{padding:5px 8px;color:#ded3bd;border-radius:4px;white-space:nowrap}
+#inspector button:hover{color:#fff8e0;background:#fdf1db17}
+#inspector header,#inspector footer{flex:none;padding:15px 17px}
+#inspector header{border-bottom:1px solid var(--line)}
+#inspector footer{border-top:1px solid var(--line);padding-block:10px}
+#inspector h2{font:400 20px Georgia,SimSun,serif;letter-spacing:.12em;color:#fff4d9;margin:0}
+#inspector h2 span{font:11px system-ui;letter-spacing:.08em;color:var(--gold);border:1px solid var(--rule);padding:1px 4px;vertical-align:middle;margin-left:7px;border-radius:3px}
+#inspector .strip{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#inspector .sub{font-size:12px;line-height:1.6;color:var(--dim);margin-top:5px}
+#inspector .bar{display:flex;gap:8px;margin-top:13px}
+#inspector input:not([type=range]),#inspector select{border:1px solid #d0bb9833;border-radius:4px;background:#0e1016;color:#eee6d6;padding:6px 8px}
+#inspector select{width:100%;padding-right:3px}
+#inspector #look{width:45%}
+#inspector #search{width:55%}
+#tuneBody{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-color:#6f614d transparent;scrollbar-width:thin;padding:0 16px 15px;min-height:55px;touch-action:pan-y}
+#tuneBody details{border-bottom:1px solid var(--line);padding-bottom:1px}
+#tuneBody details[open]{padding-bottom:11px}
+#tuneBody summary{color:#f0d9ad;font:14px/1.4 system-ui;padding:12px 1px;cursor:pointer;list-style:none}
+#tuneBody summary::after{content:'＋';float:right;color:var(--dim)}
+#tuneBody details[open] summary::after{content:'−'}
+#tuneBody summary b{font:11px Georgia;margin-right:11px;color:#b49e7a;letter-spacing:.065em}
+#tuneBody .row{display:grid;align-items:center;grid-template-columns:115px minmax(38px,1fr) 62px 21px;gap:6px;min-height:34px}
+#tuneBody label{font-size:12px;line-height:1.45;min-height:0;color:#d8d6d1;display:block;cursor:pointer}
+#tuneBody .row.edited label{color:var(--gold)}
+#tuneBody .row input{width:100%;padding:2px 3px;text-align:center;font:12px/1.5 system-ui;font-variant-numeric:tabular-nums;appearance:textfield}
+#tuneBody .row input::-webkit-inner-spin-button{appearance:none}
+#tuneBody .row input[type=range]{appearance:auto;cursor:pointer;padding:0;height:14px;touch-action:none}
+#tuneBody .row input[type=color]{grid-column:2/4;cursor:pointer;padding:1px;height:25px}
+#tuneBody .row button{padding:0;color:#a79c8a}
+#tuneBody .row.edited button{color:var(--gold)}
+#tuneBody input:focus-visible,#inspector select:focus-visible{outline:1px solid var(--gold)}
+#inspector #resetAll{color:#d4b98a}
+#inspector #closeTune,#advanced{border:1px solid var(--rule);color:var(--gold)}
+#advanced{width:100%;font:14px system-ui;margin-top:7px}
+#tuneBody .hint{font-size:12px;line-height:1.55;color:var(--dim);margin:0 0 8px}
+#inspector #stat{margin:4px 0 0 7px;font-size:11px;color:#bbb5a6}
+@media(max-width:660px){#inspector,#inspector.left{width:100%;left:0;right:0;top:auto;bottom:0;height:55vh;border-radius:10px 10px 0 0}#inspector header{padding:7px 15px}#inspector header .sub,#swap,#stat{display:none}#inspector .bar{margin-top:4px}#inspector footer{padding:4px 10px}}
+
+#load{background:linear-gradient(180deg,#090a1033,#04060922 32%,#0a0b1099 65%,#06070de6),url("./assets/cover.webp") center 46%/cover #0b0c11;text-shadow:0 2px 11px #000;align-content:end;padding-bottom:9vh}
+#load h1{font-size:clamp(26px,3vw,43px);letter-spacing:.29em}
+#load svg{width:min(7vh,64px);margin-bottom:1.8vh;filter:drop-shadow(0 1px 4px #000)}
+#track{height:2px;background:#ebd6b052;margin:3vh auto 15px;width:min(76vw,300px)}
+#bar{height:2px;transition:width .25s}
+#status{min-height:24px}
+#tools a,#again,#version,#loadingTier{cursor:pointer;display:inline-block;text-decoration:none;font:13px system-ui;letter-spacing:.06em;color:var(--gold);border:1px solid var(--rule);background:#0a0a10aa;padding:11px 16px}
+#tools a:hover,#version:hover,#loadingTier:hover{border-color:var(--gold)}
+#loadingTier{position:absolute;top:20px;right:22px}
+#version{width:100%;margin:5px auto;text-align:center;padding:8px}
+#again{margin:9px auto}
+#noscript{position:fixed;bottom:4vh;z-index:7;text-align:center;width:100%}
+@media(max-width:660px){#tools{gap:6px;left:8px;right:8px;align-items:center;justify-content:center}#tools button,#tools a{font-size:12px;padding:9px;letter-spacing:.02em}#load{padding-bottom:13vh}#caption{padding-inline:12px}}
+@media(max-height:500px){#load svg{display:none}#load{padding-bottom:6vh}}
+
+</style></head>
+<body>
+<canvas id="scene" aria-label="圣辉大教堂第一人称漫游"></canvas>
+<div id="load" class="fill">
+<svg viewBox="-52 -52 104 104" fill="none" stroke="currentColor" stroke-width="1"><defs><path id="petal" d="M0-6 Q-18-21 0-39 Q18-21 0-6ZM0-11Q-11-21 0-33Q11-21 0-11Z M0-41L0-48M-3-44L3-44"/></defs><circle r="47"/><circle r="42"/><circle r="39"/><circle r="6"/><use href="#petal"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/></svg>
+<h1>圣辉大教堂</h1><small>SAINTE LUMIÈRE</small><div id="track"><div id="bar"></div></div><div id="status" role="status">正在载入圣堂</div><button hidden id="again">重新加载</button><a href="./?quality=4k" id="loadingTier" data-tier>切换 4K</a>
+</div>
+<div class="fill" id="intro" hidden><div id="caption"><small>SAINTE LUMIÈRE</small><button id="play">进入圣堂</button><div class="tip" id="guide">WASD 移动　·　鼠标环顾　·　Shift 快走　·　G 渲染　·　Esc 设置</div></div></div>
+<div id="tools" hidden><button id="share">分享</button><a data-tier href="./?quality=4k">切换 4K</a><button id="renderIntro">渲染</button><button id="place">广场</button><button id="options">设置</button></div>
+<button id="touchMenu" hidden>☰</button>
+<div id="stick" hidden><div id="knob"></div></div>
+<div id="notice" role="status"></div><button id="door" hidden></button><div id="fps" hidden></div>
+<div class="fill" id="pause" hidden>
+<section id="box"><small>SAINTE LUMIÈRE</small><h1>圣辉大教堂</h1>
+<label>画质<select id="quality"><option value="2">极致</option><option value="1">高</option><option value="0">流畅</option></select></label>
+<label>画面亮度<input type="range" id="exposure" min="20" max="300" value="100"></label>
+<label>转向灵敏度<input type="range" id="sensitivity" min="30" max="240" value="100"></label>
+<label>脚步声<input id="volume" type="range" value="42" min="0" max="100"></label>
+<a id="version" data-tier href="./?quality=4k">切换 4K</a><button id="advanced">实时渲染面板　G</button><div class="links"><button data-go="1">1 中殿</button><button data-go="2">2 侧廊</button><button data-go="3">3 祭坛</button><button data-go="4">4 广场</button></div>
+<div class="tip">WASD 移动　·　Shift 快走　·　鼠标或方向键环顾<br>西门前按 E 进出　·　滚轮调焦　·　F 全屏<br>按 P 保存画面　·　按 I 显示帧率　·　Esc 暂停</div>
+<div class="tfoot"><button id="full">全屏</button><button id="capture">保存画面</button><button id="resume">继续漫游</button></div></section></div>
+<div class="fill" id="fade"></div>
+<aside id="inspector" hidden aria-label="实时渲染面板">
+<header>
+<div class="strip"><h2>渲染调校<span>G</span></h2><div><button id="swap">换边</button><button id="closeTune">返回漫游</button></div></div>
+<div class="sub">在画面上拖动环顾　·　WASD 移动　·　1–4 换位</div>
+<div class="bar"><select aria-label="光照预设" id="look"><option value="">光照预设</option><option value="cathedral">圣堂原色</option><option value="dusk">金色余晖</option><option value="moon">蓝调夜雾</option><option value="veil">晨光浮尘</option><option value="reverse">反向日光</option></select><input id="search" type="search" placeholder="搜索参数" aria-label="搜索参数"></div>
+</header>
+<section id="tuneBody"></section>
+<footer><div class="strip"><button id="saveLook">导出</button><button id="openLook">导入</button><button id="renderShot">截图</button><button id="undoLook">撤销</button><button id="resetAll">全部还原</button></div><div id="stat"></div><input hidden type="file" accept="application/json,.json" id="jsonFile"></footer>
+</aside>
+<noscript><div id="noscript">请开启 JavaScript 进入实时三维漫游。</div></noscript>
+<script src="./game.js?v=12991e061e87"></script>
+</body>
+</html>
